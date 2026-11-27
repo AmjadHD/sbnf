@@ -872,12 +872,14 @@ fn gen_terminal<'a>(
         }
     }
 
-    // Branch contexts already carry their enclosing meta scope, and their
-    // match scopes include it, so don't add it twice.
-    if branch_point.is_none()
-        && matches!(exit, sublime_syntax::ContextChange::None)
-        && pop_amount > 0
-    {
+    // Branch contexts already carry their enclosing meta scope. Their match
+    // scopes also include it, so remove the duplicate. A match that pops the
+    // context needs the scope on the match itself, since the context's
+    // meta_content_scope no longer applies to it.
+    if branch_point.is_some() {
+        scope = scope.without(*meta_content_scope, &state.compiler.allocator);
+    }
+    if matches!(exit, sublime_syntax::ContextChange::None) && pop_amount > 0 {
         scope = meta_content_scope.extended(scope, &state.compiler.allocator);
     }
 

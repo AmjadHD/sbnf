@@ -202,6 +202,30 @@ impl<'a> Scope<'a> {
             )
         }
     }
+
+    pub fn without(&self, other: Self, allocator: &'a Bump) -> Self {
+        if self.is_empty() || other.is_empty() {
+            return *self;
+        }
+
+        let mut result = String::new();
+        for scope in self.0.split_ascii_whitespace() {
+            if other.0.split_ascii_whitespace().any(|other| other == scope) {
+                continue;
+            }
+
+            if !result.is_empty() {
+                result.push(' ');
+            }
+            result.push_str(scope);
+        }
+
+        if result.is_empty() {
+            Scope::EMPTY
+        } else {
+            Scope(allocator.alloc_str(&result))
+        }
+    }
 }
 
 impl std::fmt::Display for Scope<'_> {
@@ -464,6 +488,26 @@ pub enum ContextChange<'a> {
 #[cfg(test)]
 mod tests {
     use crate::sublime_syntax::*;
+    use bumpalo::Bump;
+
+    #[test]
+    fn scope_without() {
+        let allocator = Bump::new();
+        let scope = Scope::new("a.b c.d e");
+
+        assert_eq!(
+            scope.without(Scope::new("c.d"), &allocator).as_str(),
+            "a.b e"
+        );
+        assert_eq!(
+            scope.without(Scope::new("a.b c.d e"), &allocator).as_str(),
+            ""
+        );
+        assert_eq!(
+            scope.without(Scope::EMPTY, &allocator).as_str(),
+            "a.b c.d e"
+        );
+    }
 
     #[test]
     fn serialize_empty_syntax() {
