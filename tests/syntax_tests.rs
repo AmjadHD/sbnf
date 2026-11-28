@@ -20,6 +20,7 @@ const LANGUAGES: &[&str] = &[
     "tests/issue_53",
     "tests/issue_54",
     "tests/meta_scopes",
+    "tests/nested_meta_scopes",
     "tests/passive",
     "tests/recursive_branch_points",
     "tests/simple_interpreter",

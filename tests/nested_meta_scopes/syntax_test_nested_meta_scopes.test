@@ -1,0 +1,9 @@
+# SYNTAX TEST "Packages/tests/nested_meta_scopes/nested_meta_scopes.sublime-syntax"
+
+ [ [ [ 4, 5 ] ] ]
+#^^^^^^^^^^^^^^^^ meta.block
+#  ^^^^^^^^^^^^ meta.block meta.block
+#    ^^^^^^^^ meta.block meta.block meta.block
+#^ meta.block - meta.block meta.block
+#  ^ meta.block meta.block - meta.block meta.block meta.block
+#    ^ meta.block meta.block meta.block - meta.block meta.block meta.block meta.block

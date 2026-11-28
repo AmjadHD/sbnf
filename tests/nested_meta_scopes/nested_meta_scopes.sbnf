@@ -1,0 +1,16 @@
+SCOPE = `source.nested_meta_scopes`
+
+main : value ;
+
+value
+  : array
+  | integer
+  ;
+
+array{meta.block}
+  : `[`
+    ( value ( `,` value )* )?
+    `]`
+  ;
+
+integer : '[0-9]+'{constant.numeric.integer} ;
